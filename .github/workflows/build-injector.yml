@@ -1,0 +1,13 @@
+name: Build Injector
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile injector
+        run: g++ inject.cpp -o inject.exe -static
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inject-exe
+          path: inject.exe
